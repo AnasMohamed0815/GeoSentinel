@@ -15,7 +15,13 @@ GeoSentinel is an IoT and AI-powered multi-disaster early-warning system designe
 The system integrates an ESP32-based sensor node equipped with an MPU-6050 accelerometer for seismic activity monitoring, a water-level sensor for flood detection, a raindrop sensor for rainfall monitoring, and a DHT11 temperature and humidity sensor. It also incorporates an ESP32-S3-CAM with YOLOv8-based computer vision for fire detection, connected to a Python-based multi-agent backend and a multilingual mobile application supporting 8 languages.
 
 ---
+## Project Highlights
 
+| Multi-Hazard | Multi-Agent AI | Computer Vision | Mobile Platform |
+| :---: | :---: | :---: | :---: |
+| Earthquake, Flood, Heavy Rain & Fire | Sensor Fusion & Emergency Intelligence | ESP32-S3-CAM & YOLOv8 | Multilingual Monitoring & Alerts |
+
+---
 ## Key Objectives
 
 1. **Unified Multi-Hazard Detection:** Continuously monitor and identify potential earthquakes, floods, heavy rainfall, and fire hazards by fusing edge sensor telemetry with camera-based AI detection using unified severity levels: `NORMAL`, `WARNING`, and `DANGER`.
