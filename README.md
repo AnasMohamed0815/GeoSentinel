@@ -37,13 +37,13 @@ The system integrates an ESP32-based sensor node equipped with an MPU-6050 accel
 | Feature | Status | Notes |
 | :--- | :--- | :--- |
 | ESP32 Sensor Node (MPU-6050, DHT11, Water Level, Raindrop) | Implemented & Tested | Benchtop prototype with OLED, buzzers, and traffic-light LEDs |
-| ESP32-S3-CAM MJPEG Stream + Auth | Implemented, Not Fully Tested | Local HTTP Basic Auth stream; requires credential setup per environment |
+| ESP32-S3-CAM MJPEG Stream + Auth | Implemented & Tested | Local stream tested; HTTP Basic Auth hardening included in published firmware |
 | YOLOv8 Fire Detection + HSV Filtering | Implemented & Tested | Flame-only filtering tuned for demonstration conditions |
-| Python Cloud Backend & Push Alerts | Implemented & Tested | Private server; `X-Device-Key` header hardening documented for updated firmware |
-| Multi-Agent AI Pipeline (Fusion, Planner, Communicator) | Implemented, Not Fully Tested | Wind-aware evacuation vectors depend on live external API availability |
-| Multilingual Mobile App (8 Languages) & AI Chat | Implemented & Tested | Connected to backend status and alert endpoints |
-| Relay Actuators (Water Pump & Vibration Motor) | Implemented (Simulation) | Physical response simulation via relays/Blynk — not real flood/seismic mitigation |
-| GPS-Based SOS Distress Triage | Implemented, Not Fully Tested | Telegram/email dispatch with Haversine distance-based prioritization |
+| Python Cloud Backend & Push Alerts | Implemented & Tested | Private server; `X-Device-Key` hardening documented for public firmware |
+| Multi-Agent AI Pipeline (Fusion, Planner, Communicator) | Implemented & Tested | Wind-aware evacuation vectors integrated with live weather API |
+| Multilingual Mobile App (8 Languages) & AI Chat | Implemented & Tested | Connected to backend status, alert, and live stream endpoints |
+| Relay Actuators (Water Pump & Vibration Motor) | Implemented & Tested (Simulation) | Physical response simulation via relays/Blynk — not real flood/seismic mitigation |
+| GPS-Based SOS Distress Triage | Implemented & Tested | Telegram/email dispatch with Haversine distance-based prioritization |
 
 ---
 
