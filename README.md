@@ -167,7 +167,7 @@ Base URL: `https://YOUR_BACKEND_HOST` *(Implementation & authentication secrets 
   "overall": "WARNING",
   "autonomous_hardware_siren": true,
   "camera_fire": false,
-  "stream_url": "https://stream.example.com",
+  "stream_url": "[https://stream.example.com](https://stream.example.com)",
   "pump_simulation": false,
   "earthquake_simulation": false
 }
@@ -195,9 +195,10 @@ All full-resolution project assets — including the **live demo video (`video.m
 <img src="media/app_dashboard.png" alt="Mobile Dashboard" width="320" />
 
 ---
+
 ## License & Intellectual Property
 
 Copyright © 2026 **GeoSentinel Project**.  
 All Rights Reserved.
 
-See (LICENSE) for terms. Core cloud backend, multi-agent orchestration, and computer-vision server code are proprietary and are not publicly distributed in this repository.
+See [`LICENSE`](LICENSE) for terms. Core cloud backend, multi-agent orchestration, and computer-vision server code are proprietary and are not publicly distributed in this repository.
