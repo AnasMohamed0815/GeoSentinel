@@ -195,10 +195,9 @@ All full-resolution project assets — including the **live demo video (`video.m
 <img src="media/app_dashboard.png" alt="Mobile Dashboard" width="320" />
 
 ---
+## License & Intellectual Property
 
-##License & Intellectual Property
-
-Copyright © 2026 GeoSentinel Project.
+Copyright © 2026 **GeoSentinel Project**.  
 All Rights Reserved.
 
-See ""LICENSE"" (LICENSE) for terms. Core cloud backend, multi-agent orchestration, and computer-vision server code are proprietary and are not publicly distributed in this repository.
+See (LICENSE) for terms. Core cloud backend, multi-agent orchestration, and computer-vision server code are proprietary and are not publicly distributed in this repository.
