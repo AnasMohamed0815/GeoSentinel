@@ -1,7 +1,6 @@
 # GeoSentinel: AI-Powered IoT Multi-Disaster Early-Warning & Environmental Monitoring System
 
 **Department:** Mechatronics Engineering — Egyptian Chinese University (ECU)  
-**Category:** Smart and Sustainable Technologies  
 
 > *Note: This repository publishes the ESP32 and ESP32-S3-CAM firmware (under `firmware/`, with placeholder credentials), system architecture, API specification, and demo media. Core cloud backend, multi-agent AI orchestration, and YOLOv8 server code remain private to protect system security and intellectual property.*
 
