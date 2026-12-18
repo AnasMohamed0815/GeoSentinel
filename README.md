@@ -4,7 +4,7 @@
 **Department:** Mechatronics Engineering — Egyptian Chinese University (ECU)  
 **Category:** Smart and Sustainable Technologies  
 
-> *Note: This is the public showcase repository documenting GeoSentinel's architecture, hardware design, API specification, and demo media. Core backend and multi-agent source code are kept private to protect system security and intellectual property.*
+> *Note: This repository publishes the ESP32 and ESP32-S3-CAM firmware (under `firmware/`, with placeholder credentials), system architecture, API specification, and demo media. Core cloud backend, multi-agent AI orchestration, and YOLOv8 server code remain private to protect system security and intellectual property.*
 
 ---
 
@@ -21,6 +21,25 @@ The system integrates an ESP32-based sensor node equipped with an MPU-6050 accel
 1. **Unified Multi-Hazard Detection:** Continuously monitor and identify potential earthquakes, floods, heavy rainfall, and fire hazards by fusing edge sensor telemetry with camera-based AI detection using unified severity levels: `NORMAL`, `WARNING`, and `DANGER`.
 2. **Immediate Local & Remote Response:** Trigger instant local visual and audible alerts (traffic-light LEDs and buzzers) alongside remote monitoring and physical response simulations (water pump and vibration motor) via connected relays and cloud APIs.
 3. **Intelligent Emergency Awareness:** Support emergency response through multi-agent data fusion, real-time wind-aware fire spread estimation, multilingual safety guidance (`en`, `ar`, `fr`, `sw`, `ja`, `es`, `tr`, `fil`), and GPS-based SOS distress triage.
+
+---
+
+## Repository Structure
+
+```text
+GeoSentinel-Showcase/
+├── README.md
+├── LICENSE
+├── firmware/
+│   ├── esp32_sensor_node/
+│   │   └── geosentinel_esp32.ino
+│   └── esp32_cam/
+│       └── geosentinel_esp32_cam.ino
+└── media/
+    ├── prototype.jpg
+    ├── oled_status.jpg
+    └── app_dashboard.png
+```
 
 ---
 
@@ -58,12 +77,17 @@ flowchart LR
 | **Raindrop Sensor** | Rainfall intensity (AO) | `GPIO 34` | 12-bit ADC (`<=5` treated as disconnected) |
 | **Buzzers (×3)** | Audible local alarm | `GPIO 27`, `26`, `25` | Active on `WARNING` / `DANGER` |
 | **Traffic Light LEDs** | Visual status (R / Y / G) | `GPIO 15` (R), `16` (Y), `17` (G) | Red=Danger, Yellow=Warning, Green=Normal |
-| **Relay 1 (DC Motor)** | Earthquake response simulation | `GPIO 12` | Active LOW |
+| **Relay 1 (DC Motor)** | Earthquake response simulation | `GPIO 12` | Active LOW *(move to `GPIO 14` if strapping issues occur)* |
 | **Relay 2 (Water Pump)** | Flood response simulation | `GPIO 13` | Active LOW |
 
 ### ESP32-S3-CAM (OV2640)
 - **Interface Pins:** `XCLK=15`, `SIOD=4`, `SIOC=5`, `VSYNC=6`, `HREF=7`, `PCLK=13`, `Y9–Y2 = 16, 17, 18, 12, 10, 8, 9, 11`.
-- **Stream Endpoint:** `http://geosentinel-cam.local:81/stream` (mDNS + MJPEG over port `81`, VGA resolution, auto-reconnect).
+- **Stream Endpoint:** `http://geosentinel-cam.local:81/stream` (mDNS + MJPEG over port `81`, VGA resolution, HTTP Basic Auth protected, auto-reconnect).
+
+### Firmware Security Practices
+- **Zero Hardcoded Secrets:** All WiFi, Blynk, device API key, backend host, and camera credentials use placeholders and must be replaced locally before flashing.
+- **Sensor Node Hardening:** Sends telemetry over HTTPS with Root CA certificate verification (`setCACert`) and an `X-Device-Key` authentication header.
+- **Camera Stream Protection:** Enforces HTTP Basic Authentication (`mbedtls` Base64 decoding), blocks booting with default or short (`< 16` chars) passwords, and disables wildcard CORS headers.
 
 ---
 
@@ -88,7 +112,7 @@ Base URL: `https://YOUR_BACKEND_HOST` *(Implementation & authentication secrets 
 | :--- | :--- | :--- |
 | `GET` | `/health` | Returns backend health, cloud connectivity state, and multi-agent status. |
 | `GET` | `/api/status?lang=en` | Returns latest readings, active alert, timeline, AI report, and simulation states in the requested language. |
-| `POST` | `/api/cloud/update` | Ingests telemetry from the ESP32 node or YOLO camera node and returns siren/actuator commands. |
+| `POST` | `/api/cloud/update` | Ingests telemetry from the ESP32 node (`X-Device-Key` required) or YOLO camera node and returns siren/actuator commands. |
 | `POST` | `/api/camera/upload` | Uploads latest annotated fire-detection frame (`image/jpeg`). |
 | `GET` | `/api/camera/latest` | Serves the latest annotated fire snapshot (`image/jpeg`). |
 | `POST` | `/api/admin/manual-alert` | Triggers manual hazard alerts or actuator simulation *(admin-restricted)*. |
@@ -134,35 +158,20 @@ GeoSentinel supports the United Nations Sustainable Development Goals:
 
 ---
 
-## Project Gallery & Demo
+## Project Gallery, Report & Demo
 
-- **Prototype Hardware:** `media/prototype.jpg`
-- **OLED Live Telemetry View:** `media/oled_status.jpg`
-- **Mobile App Dashboard:** `media/app_dashboard.png`
-- **Live System Demo Video:** `media/demo.mp4`
+All full-resolution project assets — including the **live demo video (`video.mp4`)**, the **complete PDF report (`GeoSentinel_Project_Report .pdf`)**, and the **official logo (`GeoSentinel_Official_Logo.png`)** — are available on Google Drive:
 
+**[Open GeoSentinel Media Folder on Google Drive](https://drive.google.com/drive/folders/1eOKSSmC8mXa2huZAe8FjkttScV4pwp8e?usp=drive_link)**
+
+### Quick Preview
 ![GeoSentinel Prototype](media/prototype.jpg)
 ![OLED Status](media/oled_status.jpg)
-![Mobile Dashboard](media/app_dashboard.png)
-
----
-
-## Team Members
-
-| # | Name | Student ID |
-| :-: | :--- | :---: |
-| 1 | Anas Mohamed Mahmoud | 192400352 |
-| 2 | Fahd Hisham Ezzat | 192400354 |
-| 3 | Bassant Abdelmalak Gaber | 192400457 |
-| 4 | Nora Yehia Hassany | 192400529 |
-| 5 | Menna Emad Amin | 192400478 |
-| 6 | Salah eldeen Mohamed Salah | 192400392 |
-| 7 | San Bahgat Gerges | 192400471 |
-| 8 | Kareem Essam Gamal | 192400494 |
+<img src="media/app_dashboard.png" alt="Mobile Dashboard" width="320" />
 
 ---
 
 ## License & Intellectual Property
 
-Copyright © 2026 **GeoSentinel Team (Egyptian Chinese University — Mechatronics Engineering)**.  
-All rights reserved. See [`LICENSE`](LICENSE) for terms. Backend, multi-agent orchestration, and firmware source code are proprietary and not publicly distributed in this repository.
+Copyright © 2026 **GeoSentinel Project (Egyptian Chinese University — Mechatronics Engineering)**.  
+All rights reserved. See [`LICENSE`](LICENSE) for terms. Core cloud backend, multi-agent orchestration, and computer-vision server code are proprietary and not publicly distributed in this repository.
