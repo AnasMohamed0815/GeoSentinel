@@ -1,6 +1,5 @@
 # GeoSentinel: AI-Powered IoT Multi-Disaster Early-Warning & Environmental Monitoring System
 
-**SCOPE | Sustainability Mini Project Competition 2026**  
 **Department:** Mechatronics Engineering — Egyptian Chinese University (ECU)  
 **Category:** Smart and Sustainable Technologies  
 
