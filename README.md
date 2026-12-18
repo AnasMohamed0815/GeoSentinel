@@ -15,6 +15,7 @@ GeoSentinel is an IoT and AI-powered multi-disaster early-warning system designe
 The system integrates an ESP32-based sensor node equipped with an MPU-6050 accelerometer for seismic activity monitoring, a water-level sensor for flood detection, a raindrop sensor for rainfall monitoring, and a DHT11 temperature and humidity sensor. It also incorporates an ESP32-S3-CAM with YOLOv8-based computer vision for fire detection, connected to a Python-based multi-agent backend and a multilingual mobile application supporting 8 languages.
 
 ---
+
 ## Project Highlights
 
 | Multi-Hazard | Multi-Agent AI | Computer Vision | Mobile Platform |
@@ -22,11 +23,27 @@ The system integrates an ESP32-based sensor node equipped with an MPU-6050 accel
 | Earthquake, Flood, Heavy Rain & Fire | Sensor Fusion & Emergency Intelligence | ESP32-S3-CAM & YOLOv8 | Multilingual Monitoring & Alerts |
 
 ---
+
 ## Key Objectives
 
 1. **Unified Multi-Hazard Detection:** Continuously monitor and identify potential earthquakes, floods, heavy rainfall, and fire hazards by fusing edge sensor telemetry with camera-based AI detection using unified severity levels: `NORMAL`, `WARNING`, and `DANGER`.
 2. **Immediate Local & Remote Response:** Trigger instant local visual and audible alerts (traffic-light LEDs and buzzers) alongside remote monitoring and physical response simulations (water pump and vibration motor) via connected relays and cloud APIs.
 3. **Intelligent Emergency Awareness:** Support emergency response through multi-agent data fusion, real-time wind-aware fire spread estimation, multilingual safety guidance (`en`, `ar`, `fr`, `sw`, `ja`, `es`, `tr`, `fil`), and GPS-based SOS distress triage.
+
+---
+
+## Implementation Status
+
+| Feature | Status | Notes |
+| :--- | :--- | :--- |
+| ESP32 Sensor Node (MPU-6050, DHT11, Water Level, Raindrop) | Implemented & Tested | Benchtop prototype with OLED, buzzers, and traffic-light LEDs |
+| ESP32-S3-CAM MJPEG Stream + Auth | Implemented, Not Fully Tested | Local HTTP Basic Auth stream; requires credential setup per environment |
+| YOLOv8 Fire Detection + HSV Filtering | Implemented & Tested | Flame-only filtering tuned for demonstration conditions |
+| Python Cloud Backend & Push Alerts | Implemented & Tested | Private server; `X-Device-Key` header hardening documented for updated firmware |
+| Multi-Agent AI Pipeline (Fusion, Planner, Communicator) | Implemented, Not Fully Tested | Wind-aware evacuation vectors depend on live external API availability |
+| Multilingual Mobile App (8 Languages) & AI Chat | Implemented & Tested | Connected to backend status and alert endpoints |
+| Relay Actuators (Water Pump & Vibration Motor) | Implemented (Simulation) | Physical response simulation via relays/Blynk — not real flood/seismic mitigation |
+| GPS-Based SOS Distress Triage | Implemented, Not Fully Tested | Telegram/email dispatch with Haversine distance-based prioritization |
 
 ---
 
@@ -64,7 +81,7 @@ flowchart LR
 ```
 
 ### Multi-Agent Pipeline (High-Level)
-- **Sensor Fusion Agent:** Cross-checks visual fire detections against thermal readings (DHT11) and correlates rainfall with water-level telemetry to suppress false alarms.
+- **Sensor Fusion Agent:** Cross-checks visual fire detections against ambient temperature and humidity readings (DHT11) and correlates rainfall with water-level telemetry to suppress false alarms.
 - **Tactical Planner Agent:** Evaluates hazard severity and retrieves live wind speed/direction from Open-Meteo to compute estimated fire spread and safe evacuation vectors.
 - **Crisis Communicator Agent:** Generates concise multilingual action plans and prioritizes incoming SOS requests using Haversine distance calculations and urgency keywords.
 
@@ -95,6 +112,8 @@ flowchart LR
 - **Sensor Node Hardening:** Sends telemetry over HTTPS with Root CA certificate verification (`setCACert`) and an `X-Device-Key` authentication header.
 - **Camera Stream Protection:** Enforces HTTP Basic Authentication (`mbedtls` Base64 decoding), blocks booting with default or short (`< 16` chars) passwords, and disables wildcard CORS headers.
 
+> **Security Note:** HTTP Basic Authentication protects access to the camera stream but does not encrypt transmitted video data. Remote access should use HTTPS through a secure proxy or a trusted private network.
+
 ---
 
 ## Hazard Classification Thresholds
@@ -105,6 +124,8 @@ flowchart LR
 | **Flood** | C43 Water Level (ADC) | `< 1200` | `1200 – 1499` | `>= 1500` |
 | **Heavy Rain** | Raindrop Sensor (ADC) | `> 3100` | `2901 – 3100` | `<= 2900` |
 | **Fire / High Temp** | DHT11 + YOLOv8 Camera | `< 34.0 °C` & 0 flames | `34.0 – 34.9 °C` | `>= 35.0 °C` or `flame_count > 0` |
+
+> **Note:** All hazard thresholds are prototype-specific values intended for experimental testing and demonstration. They require calibration and validation under real-world conditions and are not certified safety or seismic warning thresholds.
 
 > **Vision False-Alarm Filtering:** The YOLOv8 fire detector runs at `640px` input (`conf >= 0.22`), excludes oversized bounding boxes (`> 45%` frame area), optionally ignores smoke-only triggers, and validates candidate boxes with an HSV warm-color ratio check (`>= 6%` red/orange/yellow pixels) before sending alerts.
 
@@ -118,7 +139,7 @@ Base URL: `https://YOUR_BACKEND_HOST` *(Implementation & authentication secrets 
 | :--- | :--- | :--- |
 | `GET` | `/health` | Returns backend health, cloud connectivity state, and multi-agent status. |
 | `GET` | `/api/status?lang=en` | Returns latest readings, active alert, timeline, AI report, and simulation states in the requested language. |
-| `POST` | `/api/cloud/update` | Ingests telemetry from the ESP32 node (`X-Device-Key` required) or YOLO camera node and returns siren/actuator commands. |
+| `POST` | `/api/cloud/update` | Ingests telemetry from the ESP32 node (`X-Device-Key` header in hardened firmware) or YOLO camera node and returns siren/actuator commands. |
 | `POST` | `/api/camera/upload` | Uploads latest annotated fire-detection frame (`image/jpeg`). |
 | `GET` | `/api/camera/latest` | Serves the latest annotated fire snapshot (`image/jpeg`). |
 | `POST` | `/api/admin/manual-alert` | Triggers manual hazard alerts or actuator simulation *(admin-restricted)*. |
