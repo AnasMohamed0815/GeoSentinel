@@ -33,20 +33,21 @@ The system integrates an ESP32-based sensor node equipped with an MPU-6050 accel
 | Feature | Status | Notes |
 | :--- | :--- | :--- |
 | ESP32 Sensor Node (MPU-6050, DHT11, Water Level, Raindrop) | Implemented & Tested | Benchtop prototype with OLED, buzzers, and traffic-light LEDs |
-| ESP32-S3-CAM MJPEG Stream + Auth | Implemented & Tested | Local stream tested; HTTP Basic Auth hardening included in published firmware |
+| ESP32-S3-CAM MJPEG Stream (OV2640) | Implemented & Tested | Local VGA MJPEG stream with HTTP Basic Auth protection |
 | YOLOv8 Fire Detection + HSV Filtering | Implemented & Tested | Flame-only filtering tuned for demonstration conditions |
-| Python Cloud Backend & Push Alerts | Implemented & Tested | Private server; `X-Device-Key` hardening documented for public firmware |
+| Python Cloud Backend & Push Alerts | Implemented & Tested | Private server with `X-Device-Key` authentication and push alerts |
 | Multi-Agent AI Pipeline (Fusion, Planner, Communicator) | Implemented & Tested | Wind-aware evacuation vectors integrated with live weather API |
 | Multilingual Mobile App (8 Languages) & AI Chat | Implemented & Tested | Connected to backend status, alert, and live stream endpoints |
-| Relay Actuators (Water Pump & Vibration Motor) | Implemented & Tested (Simulation) | Physical response simulation via relays/Blynk — not real flood/seismic mitigation |
+| Relay Actuators (Water Pump & Vibration Motor) | Implemented (Simulation) | Tested as physical response simulation via relays/Blynk — not real flood/seismic mitigation |
 | GPS-Based SOS Distress Triage | Implemented & Tested | Telegram/email dispatch with Haversine distance-based prioritization |
+| Firmware Security Hardening (`X-Device-Key`, Root CA TLS, Basic Auth) | Implemented | Implemented in the firmware using placeholder credentials in the public repository |
 
 ---
 
 ## Repository Structure
 
 ```text
-GeoSentinel-Showcase/
+GeoSentinel/
 ├── README.md
 ├── LICENSE
 ├── firmware/
@@ -104,9 +105,9 @@ flowchart LR
 - **Stream Endpoint:** `http://geosentinel-cam.local:81/stream` (mDNS + MJPEG over port `81`, VGA resolution, HTTP Basic Auth protected, auto-reconnect).
 
 ### Firmware Security Practices
-- **Zero Hardcoded Secrets:** All WiFi, Blynk, device API key, backend host, and camera credentials use placeholders and must be replaced locally before flashing.
-- **Sensor Node Hardening:** Sends telemetry over HTTPS with Root CA certificate verification (`setCACert`) and an `X-Device-Key` authentication header.
-- **Camera Stream Protection:** Enforces HTTP Basic Authentication (`mbedtls` Base64 decoding), blocks booting with default or short (`< 16` chars) passwords, and disables wildcard CORS headers.
+- **Placeholder Credentials in Published Firmware:** WiFi credentials, `BLYNK_TEMPLATE_ID`, `BLYNK_AUTH_TOKEN`, `DEVICE_API_KEY`, `ROOT_CA_CERT`, the backend host URL, and camera stream credentials are set to placeholders and must be replaced locally before flashing (`BLYNK_TEMPLATE_NAME` is set to `"GeoSentinel"`).
+- **Sensor Node Hardening:** Sends telemetry over HTTPS with Root CA certificate verification (`setCACert(ROOT_CA_CERT)`) and attaches an `X-Device-Key` authentication header.
+- **Camera Stream Protection:** Enforces HTTP Basic Authentication (`mbedtls` Base64 decoding), blocks booting if default values or passwords shorter than 16 characters are left unchanged, and omits wildcard CORS headers.
 
 > **Security Note:** HTTP Basic Authentication protects access to the camera stream but does not encrypt transmitted video data. Remote access should use HTTPS through a secure proxy or a trusted private network.
 
@@ -135,7 +136,7 @@ Base URL: `https://YOUR_BACKEND_HOST` *(Implementation & authentication secrets 
 | :--- | :--- | :--- |
 | `GET` | `/health` | Returns backend health, cloud connectivity state, and multi-agent status. |
 | `GET` | `/api/status?lang=en` | Returns latest readings, active alert, timeline, AI report, and simulation states in the requested language. |
-| `POST` | `/api/cloud/update` | Ingests telemetry from the ESP32 node (`X-Device-Key` header in hardened firmware) or YOLO camera node and returns siren/actuator commands. |
+| `POST` | `/api/cloud/update` | Ingests telemetry from the ESP32 node (`X-Device-Key` header) or YOLO camera node and returns siren/actuator commands. |
 | `POST` | `/api/camera/upload` | Uploads latest annotated fire-detection frame (`image/jpeg`). |
 | `GET` | `/api/camera/latest` | Serves the latest annotated fire snapshot (`image/jpeg`). |
 | `POST` | `/api/admin/manual-alert` | Triggers manual hazard alerts or actuator simulation *(admin-restricted)*. |
@@ -183,7 +184,7 @@ GeoSentinel supports the United Nations Sustainable Development Goals:
 
 ## Project Gallery, Report & Demo
 
-All full-resolution project assets — including the **live demo video (`video.mp4`)**, the **complete PDF report (`GeoSentinel_Project_Report .pdf`)**, and the **official logo (`GeoSentinel_Official_Logo.png`)** — are available on Google Drive:
+All full-resolution project assets — including the **live demo video (`video.mp4`)**, the **complete PDF report (`GeoSentinel_Project_Report.pdf`)**, and the **official logo (`GeoSentinel_Official_Logo.png`)** — are available on Google Drive:
 
 **[Open GeoSentinel Media Folder on Google Drive](https://drive.google.com/drive/folders/1eOKSSmC8mXa2huZAe8FjkttScV4pwp8e?usp=drive_link)**
 
@@ -196,7 +197,7 @@ All full-resolution project assets — including the **live demo video (`video.m
 
 ## License & Intellectual Property
 
-Copyright © 2026 **GeoSentinel Project**.  
+Copyright (c) 2026 Anas Mohamed & GeoSentinel Team.  
 All Rights Reserved.
 
 See [`LICENSE`](LICENSE) for terms. Core cloud backend, multi-agent orchestration, and computer-vision server code are proprietary and are not publicly distributed in this repository.
