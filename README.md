@@ -166,7 +166,7 @@ Base URL: `https://YOUR_BACKEND_HOST` *(Implementation & authentication secrets 
   "overall": "WARNING",
   "autonomous_hardware_siren": true,
   "camera_fire": false,
-  "stream_url": "[https://stream.example.com](https://stream.example.com)",
+  "stream_url": "https://stream.example.com",
   "pump_simulation": false,
   "earthquake_simulation": false
 }
