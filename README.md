@@ -98,7 +98,7 @@ flowchart LR
 | **Raindrop Sensor** | Rainfall intensity (AO) | `GPIO 34` | 12-bit ADC (`<=5` treated as disconnected) |
 | **Buzzers (×3)** | Audible local alarm | `GPIO 27`, `26`, `25` | Active on `WARNING` / `DANGER` |
 | **Traffic Light LEDs** | Visual status (R / Y / G) | `GPIO 15` (R), `16` (Y), `17` (G) | Red=Danger, Yellow=Warning, Green=Normal |
-| **Relay 1 (DC Motor)** | Earthquake response simulation | `GPIO 12` | Active LOW *(move to `GPIO 14` if strapping issues occur)* |
+| **Relay 1 (DC Motor)** | Earthquake response simulation | `GPIO 12` | Active LOW |
 | **Relay 2 (Water Pump)** | Flood response simulation | `GPIO 13` | Active LOW |
 
 ### ESP32-S3-CAM (OV2640)
