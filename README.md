@@ -8,7 +8,7 @@
 
 GeoSentinel is an IoT and AI-powered multi-disaster early-warning system designed to monitor environmental hazards, reduce disaster risks, and support faster emergency response coordination through smart monitoring, vision AI, and multilingual communication.
 
-The system integrates an ESP32-based sensor node (MPU-6050 accelerometer, water-level sensor, raindrop sensor, and DHT11 temperature and humidity sensor), an ESP32-S3-CAM running YOLOv8 + OpenCV fire detection, a Flask cloud backend powered by a multi-agent AI pipeline, a Flutter mobile application supporting 8 languages, a dedicated AI safety chat interface, and a dual-bot Telegram ecosystem.
+The system integrates an ESP32-based sensor node (MPU-6050 accelerometer, water-level sensor, raindrop sensor, and DHT11 temperature and humidity sensor), an ESP32-S3-CAM providing an authenticated MJPEG video stream processed by a server-side YOLOv8 + OpenCV fire-detection pipeline, a Flask cloud backend powered by a 4-agent AI pipeline, a Flutter mobile application supporting 8 languages, a standalone AI safety chat interface, and a dual-bot Telegram ecosystem.
 
 ---
 
@@ -18,7 +18,7 @@ Traditional low-cost monitoring setups often fall short during real emergencies 
 - **Isolated Monitoring:** Monitoring a single hazard independently without correlating multi-sensor environmental context.
 - **Local-Only Alerts:** Triggering basic buzzers or LEDs without intelligent analysis or actionable guidance.
 - **Delayed Response & False Alarms:** Lacking vision validation and sensor cross-checking to suppress nuisance triggers.
-- **No Safe Readiness Testing:** Offering no controlled way to test alerting workflows and response logic without real hazards.
+- **Lack of Controlled Simulation:** Limited capabilities for safely testing emergency alerting and response workflows without exposing people or equipment to real hazards.
 
 ---
 
@@ -30,9 +30,9 @@ Traditional low-cost monitoring setups often fall short during real emergencies 
 
 ## Project Highlights
 
-| Multi-Hazard | Multi-Agent AI | Computer Vision | Mobile & Comms |
+| Multi-Hazard Monitoring | Four-Agent AI Pipeline | Computer Vision | Mobile & Emergency Communication |
 | :---: | :---: | :---: | :---: |
-| Earthquake, Flood, Heavy Rain & Fire | Fusion, Planning, Comms & SOS Triage | ESP32-S3-CAM, YOLOv8 & OpenCV | Flutter App, AI Chat & Dual Telegram Bots |
+| Earthquake, Flood, Heavy Rain & Fire | Sensor Fusion, Tactical Planning, Multilingual Communication & SOS Triage | Server-Side YOLOv8, OpenCV & ESP32-S3-CAM Stream | Flutter App, AI Safety Chat & Dual Telegram Bots |
 
 ---
 
@@ -41,9 +41,10 @@ Traditional low-cost monitoring setups often fall short during real emergencies 
 | Layer | Technologies |
 | :--- | :--- |
 | **Edge Hardware & Firmware** | ESP32, ESP32-S3-CAM (OV2640), MPU-6050, DHT11, C43 Water Level Sensor, Raindrop Sensor, SH1106 OLED, Relays (Arduino / C++) |
-| **Computer Vision** | YOLOv8, OpenCV, HSV Color Filtering |
+| **Computer Vision** | YOLOv8, OpenCV, HSV Color Filtering (Server-Side) |
 | **Cloud Backend** | Python, Flask REST API |
-| **Multi-Agent AI & LLM** | Custom Multi-Agent Orchestrator, Groq LLM (with Gemini fallback) |
+| **Multi-Agent AI Pipeline** | Custom 4-Agent Orchestrator (Sensor Fusion, Tactical Planner, Multilingual Communicator, SOS Triage) |
+| **AI Safety Chat (LLM)** | Groq LLM (with Gemini fallback) — standalone conversational interface |
 | **Mobile Platform** | Flutter (8 Languages, Admin & Citizen Roles) |
 | **Notifications & Messaging** | Firebase Cloud Messaging (FCM), Dual Telegram Bots, Email Dispatch |
 | **Remote Simulation & Telemetry** | Blynk Cloud (Virtual Pins `V0`–`V4`) |
@@ -53,27 +54,27 @@ Traditional low-cost monitoring setups often fall short during real emergencies 
 
 ## Key Objectives
 
-1. **Unified Multi-Hazard Detection:** Continuously monitor and identify potential earthquakes, floods, heavy rainfall, and fire hazards by fusing edge sensor telemetry with camera-based AI detection using unified severity levels: `NORMAL`, `WARNING`, and `DANGER`.
+1. **Unified Multi-Hazard Detection:** Continuously monitor and identify potential earthquakes, floods, heavy rainfall, and fire hazards by fusing edge sensor telemetry with server-side camera AI detection using unified severity levels: `NORMAL`, `WARNING`, and `DANGER`.
 2. **Immediate Local & Remote Response:** Trigger instant local visual and audible alerts (traffic-light LEDs and buzzers) alongside remote monitoring and physical response simulations (water pump and vibration motor) via connected relays, Blynk, and cloud APIs.
-3. **Intelligent Emergency Awareness:** Support emergency response coordination through multi-agent data fusion, real-time wind-aware fire spread estimation, multilingual safety guidance in 8 languages, GPS-based SOS distress triage, and interactive location-based emergency guidance via Telegram.
+3. **Intelligent Emergency Awareness:** Support emergency response coordination through multi-agent data fusion, wind-aware fire spread direction estimation and evacuation guidance, multilingual safety instructions in 8 languages, GPS-based SOS distress triage, and interactive location-based emergency guidance via Telegram.
 
 ---
 
 ## Implementation Status
 
-| Feature | Status | Notes |
-| :--- | :--- | :--- |
-| ESP32 Sensor Node (MPU-6050, DHT11, Water Level, Raindrop) | Implemented & Tested | Benchtop prototype with OLED, buzzers, and traffic-light LEDs |
-| ESP32-S3-CAM MJPEG Stream (OV2640) | Implemented & Tested | Local VGA MJPEG stream with HTTP Basic Auth protection |
-| YOLOv8 + OpenCV Fire Detection & HSV Filtering | Implemented & Tested | Flame-only filtering and direction detection tuned for demonstration conditions |
-| Flask Cloud Backend & FCM Push Alerts | Implemented & Tested | Private server with `X-Device-Key` authentication and siren-enabled push alerts |
-| Multi-Agent AI Pipeline (Fusion, Tactical Planner, Communicator, SOS Triage) | Implemented & Tested | Wind-aware evacuation vectors, 8-language action plans, and SOS prioritization |
-| Telegram Bot 1 — Alerts & SOS Triage | Implemented & Tested | Outbound hazard alerts and GPS-tagged SOS dispatch with Haversine prioritization + email |
-| Telegram Bot 2 — Emergency Information | Implemented & Tested | Location-based lookup for country/area, emergency numbers, nearest hospital, and Google Maps link |
-| AI Safety Chat (`/ai-chat`) | Implemented & Tested | Separate context-aware assistant powered by Groq LLM with Gemini fallback |
-| Flutter Multilingual Mobile App (8 Languages) | Implemented & Tested | Admin & Citizen roles, live dashboard, event log, siren alerts, and one-tap SOS |
-| Relay Actuators & Blynk Control (Pump & Vibration Motor) | Implemented (Simulation) | Physical response simulation via relays and Blynk (`V0`/`V1`) — not real flood/seismic mitigation |
-| Firmware Security Hardening (`X-Device-Key`, Root CA TLS, Basic Auth) | Implemented | Implemented in the firmware using placeholder credentials in the public repository |
+| Feature | Status | Validation Scope | Notes |
+| :--- | :--- | :--- | :--- |
+| ESP32 Sensor Node (MPU-6050, DHT11, Water Level, Raindrop) | Implemented & Tested | Benchtop Prototype | OLED, buzzers, and traffic-light LEDs verified locally |
+| ESP32-S3-CAM MJPEG Stream (OV2640) | Implemented & Tested | Local Network Test | VGA MJPEG stream; inbound access protected by HTTP Basic Auth |
+| YOLOv8 + OpenCV Fire Detection & HSV Filtering | Implemented & Tested | Demo Conditions | Server-side pipeline consuming Basic Auth stream; flame-only filtering and direction detection |
+| Flask Cloud Backend & FCM Push Alerts | Implemented & Tested | Live Prototype | Private server with `X-Device-Key` ingestion auth and siren-enabled push alerts |
+| Multi-Agent AI Pipeline (Fusion, Tactical Planner, Communicator, SOS Triage) | Implemented & Tested | Live API & Demo | Wind-aware directional estimates/guidance, 8-language instructions, and SOS prioritization |
+| Telegram Bot 1 — Alerts & SOS Triage | Implemented & Tested | Live Demo | Outbound hazard alerts and GPS-tagged SOS dispatch with Haversine prioritization + email |
+| Telegram Bot 2 — Emergency Information | Implemented & Tested | Live Demo | Location-based lookup for country/area, emergency numbers, nearest hospital, and Google Maps link |
+| AI Safety Chat (`/ai-chat`) | Implemented & Tested | Live API Test | Standalone conversational assistant powered by Groq LLM with Gemini fallback |
+| Flutter Multilingual Mobile App (8 Languages) | Implemented & Tested | Live Prototype | Admin & Citizen roles, live dashboard, event log, siren alerts, and one-tap SOS |
+| Relay Actuators & Blynk Control (Pump & Vibration Motor) | Implemented (Simulation) | Simulated Actuation | Controlled response simulation via relays and Blynk (`V0`/`V1`) — not real flood/seismic mitigation |
+| Firmware Security Hardening (`X-Device-Key`, Root CA TLS, Basic Auth) | Implemented | Published Firmware | Implemented in the firmware using placeholder credentials in the public repository |
 
 ---
 
@@ -81,12 +82,12 @@ Traditional low-cost monitoring setups often fall short during real emergencies 
 
 ```mermaid
 flowchart LR
-    A["ESP32 Sensor Node<br/>MPU-6050 · C43 Water · Raindrop · DHT11"] -->|HTTPS JSON Telemetry| C["Flask Cloud Backend<br/>Private API & State Engine"]
-    B["ESP32-S3-CAM<br/>OV2640 MJPEG Stream"] -->|Local Stream| D["YOLOv8 + OpenCV<br/>Fire Detection & HSV Filtering"]
-    D -->|Alert Frame & Status| C
+    A["ESP32 Sensor Node<br/>MPU-6050 · C43 Water · Raindrop · DHT11"] -->|HTTPS JSON · X-Device-Key| C["Flask Cloud Backend<br/>Private API & State Engine"]
+    B["ESP32-S3-CAM<br/>OV2640 MJPEG Stream"] -->|HTTP Basic Auth Stream| D["YOLOv8 + OpenCV<br/>Server-Side Detector & HSV Filtering"]
+    D -->|Detection Status & Snapshots| C
     C <--> E["Multi-Agent AI Pipeline<br/>Sensor Fusion · Tactical Planner · Multilingual Communicator · SOS Triage"]
     E -->|Wind Intel| W["Open-Meteo API"]
-    C <--> L["AI Safety Chat<br/>Groq LLM · Gemini Fallback"]
+    C <--> L["AI Safety Chat (Standalone)<br/>Groq LLM · Gemini Fallback"]
     C <--> K["Blynk Cloud<br/>Telemetry & Remote Simulation"]
     C -->|Push Alerts & Live Feed| F["Flutter Mobile App<br/>8 Languages · Admin & Citizen · SOS"]
     C -->|Relay Commands| A
@@ -95,8 +96,9 @@ flowchart LR
 ```
 
 ### Multi-Agent AI Pipeline (High-Level)
+GeoSentinel's automated multi-agent pipeline consists of four specialized agents, operating separately from the standalone AI Safety Chat and Telegram bot interfaces:
 - **Sensor Fusion Agent:** Cross-checks visual fire detections against ambient temperature and humidity readings (DHT11), correlates rainfall with water-level telemetry to suppress false alarms, and computes a **confidence score** for hazard confirmation.
-- **Tactical Planner Agent:** Evaluates hazard severity and retrieves live wind speed/direction from Open-Meteo to compute estimated fire spread and safe evacuation vectors.
+- **Tactical Planner Agent:** Evaluates hazard severity and retrieves live wind speed and direction from Open-Meteo to compute estimated fire spread direction and wind-aware evacuation guidance *(directional estimation only — not a certified physical fire-behavior simulation model)*.
 - **Multilingual Communicator Agent:** Translates technical sensor telemetry and hazard assessments into concise, actionable safety instructions across all 8 supported languages.
 - **SOS Triage Agent:** Prioritizes incoming GPS-tagged distress requests using Haversine distance calculations and urgency keywords before routing alerts for dispatch.
 
@@ -104,7 +106,7 @@ flowchart LR
 
 ## AI-Powered Communication & Emergency Assistance
 
-GeoSentinel separates automated alert dispatch, location-based emergency lookup, and conversational AI guidance into distinct interfaces:
+GeoSentinel keeps its automated multi-agent pipeline, conversational safety chat, and Telegram bot interfaces cleanly separated:
 
 ### Telegram Bot Ecosystem (Dual-Bot Architecture)
 1. **Bot 1 — Alerts & SOS Triage (Outbound Dispatch):** Delivers automated multi-hazard warnings and GPS-tagged SOS distress reports with AI-assigned triage priority alongside email notifications.
@@ -115,17 +117,17 @@ GeoSentinel separates automated alert dispatch, location-based emergency lookup,
    - Direct **Google Maps link** and map preview with coordinates for rapid navigation
 
 ### AI Safety Chat (`/ai-chat`)
-A standalone conversational assistant exposed via the backend API and integrated into the mobile app — separate from the automated multi-agent pipeline and Telegram bots. It uses **Groq LLM** with **Gemini fallback** and reads the live system hazard timeline to provide context-aware safety guidance.
+A standalone conversational assistant exposed via the backend API and integrated into the mobile app — distinct from both the automated 4-agent pipeline and the Telegram bots. It uses **Groq LLM** with **Gemini fallback** and reads the live system hazard timeline to provide context-aware safety guidance.
 
 ---
 
 ## Computer Vision (YOLOv8 + OpenCV)
 
-- Runs flame detection at `640px` input (`conf >= 0.22`) against the ESP32-S3-CAM MJPEG stream.
-- Excludes oversized bounding boxes (`> 45%` frame area) and optionally ignores smoke-only triggers.
+- Runs on a **server-side Python service** (not on the ESP32-S3-CAM itself), consuming the camera's MJPEG stream via **HTTP Basic Auth** credentials.
+- Performs flame detection at `640px` input (`conf >= 0.22`), excludes oversized bounding boxes (`> 45%` frame area), and optionally ignores smoke-only triggers.
 - Validates candidate flame detections with an HSV warm-color ratio check (`>= 6%` red/orange/yellow pixels) to suppress false alarms.
 - Estimates **fire direction** within the frame (`left` / `center` / `right`).
-- Uploads annotated JPEG snapshots to the cloud backend (`/api/camera/upload`) for mobile viewing (`/api/camera/latest`).
+- Pushes detection status to the backend (`/api/cloud/update`) and uploads annotated JPEG snapshots (`/api/camera/upload`) for mobile viewing (`/api/camera/latest`).
 
 ---
 
@@ -189,9 +191,11 @@ GeoSentinel/
 | **Relay 1 (DC Motor)** | Earthquake response simulation | `GPIO 12` | Active LOW *(move to `GPIO 14` if strapping issues occur)* |
 | **Relay 2 (Water Pump)** | Flood response simulation | `GPIO 13` | Active LOW |
 
+> **Hardware Note (Boot-Strapping Pins):** `GPIO 12` (`MTDI`) is a boot-strapping pin on certain ESP32 modules that affects flash voltage selection during startup; ensure the connected relay does not force an unintended logic level at boot, or reassign Relay 1 to a non-strapping pin such as `GPIO 14`. `GPIO 15` (`MTDO`) is also a strapping pin that controls ROM boot-log output on standard ESP32 boards (briefly toggling during startup), though it remains usable for status LEDs.
+
 ### ESP32-S3-CAM (OV2640)
-- **Interface Pins:** `XCLK=15`, `SIOD=4`, `SIOC=5`, `VSYNC=6`, `HREF=7`, `PCLK=13`, `Y9–Y2 = 16, 17, 18, 12, 10, 8, 9, 11`.
-- **Stream Endpoint:** `http://geosentinel-cam.local:81/stream` (mDNS + MJPEG over port `81`, VGA resolution, HTTP Basic Auth protected, auto-reconnect).
+- **Interface Pins:** `XCLK=15`, `SIOD=4`, `SIOC=5`, `VSYNC=6`, `HREF=7`, `PCLK=13`, `Y9–Y2 = 16, 17, 18, 12, 10, 8, 9, 11` *(verify against your exact board revision and camera module)*.
+- **Stream Endpoint:** `http://geosentinel-cam.local:81/stream` (mDNS + MJPEG over port `81`, VGA resolution, inbound HTTP Basic Auth protected, auto-reconnect).
 
 ### Key Firmware Operating Highlights
 - **Sensor Node (`geosentinel_esp32.ino`):** Calibrates the MPU-6050 at startup (`100` samples for `baselineG`), holds earthquake alerts for `2500 ms` (`HAZARD_HOLD_MS`) while tracking `windowPeakG`, samples sensors every `50 ms` (DHT11 every `2 s`, OLED every `200 ms`, Blynk every `1 s`), uploads cloud telemetry every `3 s` or immediately on state change (min `1500 ms`), and prioritizes OLED display alerts as `EARTHQUAKE > FLOOD > HEAVY RAIN > HIGH TEMP > FIRE CAM`.
@@ -212,14 +216,16 @@ GeoSentinel/
 ### Pre-Flash Configuration
 Replace all placeholder values locally in both `.ino` files before uploading:
 - **Sensor Node:** `WIFI_SSID`, `WIFI_PASS`, `BLYNK_TEMPLATE_ID`, `BLYNK_AUTH_TOKEN`, `DEVICE_API_KEY`, `ROOT_CA_CERT`, and `SERVER_URL`.
-- **Camera Node:** `WIFI_SSID`, `WIFI_PASS`, `STREAM_USERNAME`, and `STREAM_PASSWORD` (must be at least `16` characters; otherwise the board intentionally halts inside `setup()`). Ensure any stream consumer (e.g., YOLOv8 detector) sends matching HTTP Basic Auth credentials.
+- **Camera Node:** `WIFI_SSID`, `WIFI_PASS`, `STREAM_USERNAME`, and `STREAM_PASSWORD` (must be at least `16` characters; otherwise the board intentionally halts inside `setup()`). Ensure any stream consumer (e.g., server-side YOLOv8 detector) sends matching HTTP Basic Auth credentials.
 
 ---
 
-## Firmware Security Practices
+## Security Practices
 - **Placeholder Credentials in Published Firmware:** WiFi credentials, `BLYNK_TEMPLATE_ID`, `BLYNK_AUTH_TOKEN`, `DEVICE_API_KEY`, `ROOT_CA_CERT`, the backend host URL, and camera stream credentials are set to placeholders and must be replaced locally before flashing (`BLYNK_TEMPLATE_NAME` is set to `"GeoSentinel"`).
-- **Sensor Node Hardening:** Sends telemetry over HTTPS with Root CA certificate verification (`setCACert(ROOT_CA_CERT)`) and attaches an `X-Device-Key` authentication header.
-- **Camera Stream Protection:** Enforces HTTP Basic Authentication (`mbedtls` Base64 decoding), blocks booting if default values or passwords shorter than 16 characters are left unchanged, and omits wildcard CORS headers.
+- **Telemetry Ingestion Authentication (`X-Device-Key` + TLS):** Outbound telemetry sent by the ESP32 sensor node to `/api/cloud/update` uses HTTPS with Root CA certificate verification (`setCACert(ROOT_CA_CERT)`) and attaches an `X-Device-Key` authentication header.
+- **YOLOv8 Detector Authentication:** The server-side Python detection service authenticates its backend status update requests to `/api/cloud/update` using the configured `X-Device-Key` header mechanism.
+- **Camera Stream Protection (`HTTP Basic Auth` Only):** The ESP32-S3-CAM does not push directly to `/api/cloud/update` and does not use `X-Device-Key`. Its local MJPEG stream enforces inbound HTTP Basic Authentication (`mbedtls` Base64 decoding), blocks booting if default values or passwords shorter than 16 characters are left unchanged, and omits wildcard CORS headers.
+- **Snapshot Endpoint Scope:** The camera stream's HTTP Basic Auth applies solely to the local MJPEG stream. Access-control policies for the backend snapshot routes (`/api/camera/upload` and `/api/camera/latest`) are managed privately on the server and are excluded from this public showcase repository.
 
 > **Security Note:** HTTP Basic Authentication protects access to the camera stream but does not encrypt transmitted video data. Remote access should use HTTPS through a secure proxy or a trusted private network.
 
@@ -236,7 +242,7 @@ Replace all placeholder values locally in both `.ino` files before uploading:
 
 > **Note:** All hazard thresholds are prototype-specific values intended for experimental testing and demonstration. They require calibration and validation under real-world conditions and are not certified safety or seismic warning thresholds.
 
-> **Vision False-Alarm Filtering:** The YOLOv8 fire detector runs at `640px` input (`conf >= 0.22`), excludes oversized bounding boxes (`> 45%` frame area), optionally ignores smoke-only triggers, and validates candidate boxes with an HSV warm-color ratio check (`>= 6%` red/orange/yellow pixels) before sending alerts.
+> **Vision False-Alarm Filtering:** The server-side YOLOv8 fire detector runs at `640px` input (`conf >= 0.22`), excludes oversized bounding boxes (`> 45%` frame area), optionally ignores smoke-only triggers, and validates candidate boxes with an HSV warm-color ratio check (`>= 6%` red/orange/yellow pixels) before sending alerts.
 
 ---
 
@@ -248,14 +254,14 @@ Base URL: `https://YOUR_BACKEND_HOST` *(Implementation & authentication secrets 
 | :--- | :--- | :--- |
 | `GET` | `/health` | Returns backend health, cloud connectivity state, and multi-agent status. |
 | `GET` | `/api/status?lang=en` | Returns latest readings, active alert, timeline, AI report, and simulation states in the requested language. |
-| `POST` | `/api/cloud/update` | Ingests telemetry from the ESP32 node (`X-Device-Key` header) or YOLO camera node and returns siren/actuator commands. |
-| `POST` | `/api/camera/upload` | Uploads latest annotated fire-detection frame (`image/jpeg`). |
-| `GET` | `/api/camera/latest` | Serves the latest annotated fire snapshot (`image/jpeg`). |
+| `POST` | `/api/cloud/update` | Ingests telemetry from the ESP32 sensor node or detection status from the server-side YOLOv8 detector (both using the `X-Device-Key` header) and returns siren/actuator commands. |
+| `POST` | `/api/camera/upload` | Stores the latest annotated fire-detection frame (`image/jpeg`) from the YOLOv8 detector service *(access controls managed privately on the backend)*. |
+| `GET` | `/api/camera/latest` | Retrieves the latest annotated fire snapshot (`image/jpeg`) *(access controls managed privately on the backend)*. |
 | `POST` | `/api/admin/manual-alert` | Triggers manual hazard alerts or actuator simulation *(admin-restricted)*. |
 | `POST` | `/api/register-device` | Registers a mobile client FCM token with preferred language and role. |
 | `POST` | `/api/reset` | Clears active alerts and resets simulation flags *(admin-restricted)*. |
 | `POST` | `/assistance/distress` | Dispatches GPS-tagged SOS distress alerts with AI triage priority. |
-| `POST` | `/ai-chat` | Context-aware emergency safety assistant powered by Groq LLM (with Gemini fallback) + live system timeline. |
+| `POST` | `/ai-chat` | Standalone conversational safety assistant powered by Groq LLM (with Gemini fallback) + live system timeline (separate from the Multi-Agent pipeline). |
 
 ### Sample Telemetry Payload (`POST /api/cloud/update`)
 
