@@ -32,7 +32,7 @@ Traditional low-cost monitoring setups often fall short during real emergencies 
 
 | Multi-Hazard | Multi-Agent AI | Computer Vision | Mobile & Comms |
 | :---: | :---: | :---: | :---: |
-| Earthquake, Flood, Heavy Rain & Fire | Sensor Fusion, Planning & SOS Triage | ESP32-S3-CAM, YOLOv8 & OpenCV | Flutter App, AI Chat & Dual Telegram Bots |
+| Earthquake, Flood, Heavy Rain & Fire | Fusion, Planning, Comms & SOS Triage | ESP32-S3-CAM, YOLOv8 & OpenCV | Flutter App, AI Chat & Dual Telegram Bots |
 
 ---
 
@@ -67,7 +67,7 @@ Traditional low-cost monitoring setups often fall short during real emergencies 
 | ESP32-S3-CAM MJPEG Stream (OV2640) | Implemented & Tested | Local VGA MJPEG stream with HTTP Basic Auth protection |
 | YOLOv8 + OpenCV Fire Detection & HSV Filtering | Implemented & Tested | Flame-only filtering and direction detection tuned for demonstration conditions |
 | Flask Cloud Backend & FCM Push Alerts | Implemented & Tested | Private server with `X-Device-Key` authentication and siren-enabled push alerts |
-| Multi-Agent AI Pipeline (Fusion, Tactical Planner, SOS Triage) | Implemented & Tested | Wind-aware evacuation vectors integrated with live Open-Meteo API |
+| Multi-Agent AI Pipeline (Fusion, Tactical Planner, Communicator, SOS Triage) | Implemented & Tested | Wind-aware evacuation vectors, 8-language action plans, and SOS prioritization |
 | Telegram Bot 1 — Alerts & SOS Triage | Implemented & Tested | Outbound hazard alerts and GPS-tagged SOS dispatch with Haversine prioritization + email |
 | Telegram Bot 2 — Emergency Information | Implemented & Tested | Location-based lookup for country/area, emergency numbers, nearest hospital, and Google Maps link |
 | AI Safety Chat (`/ai-chat`) | Implemented & Tested | Separate context-aware assistant powered by Groq LLM with Gemini fallback |
@@ -84,7 +84,7 @@ flowchart LR
     A["ESP32 Sensor Node<br/>MPU-6050 · C43 Water · Raindrop · DHT11"] -->|HTTPS JSON Telemetry| C["Flask Cloud Backend<br/>Private API & State Engine"]
     B["ESP32-S3-CAM<br/>OV2640 MJPEG Stream"] -->|Local Stream| D["YOLOv8 + OpenCV<br/>Fire Detection & HSV Filtering"]
     D -->|Alert Frame & Status| C
-    C <--> E["Multi-Agent AI Pipeline<br/>Sensor Fusion · Tactical Planner · SOS Triage"]
+    C <--> E["Multi-Agent AI Pipeline<br/>Sensor Fusion · Tactical Planner · Multilingual Communicator · SOS Triage"]
     E -->|Wind Intel| W["Open-Meteo API"]
     C <--> L["AI Safety Chat<br/>Groq LLM · Gemini Fallback"]
     C <--> K["Blynk Cloud<br/>Telemetry & Remote Simulation"]
@@ -97,6 +97,7 @@ flowchart LR
 ### Multi-Agent AI Pipeline (High-Level)
 - **Sensor Fusion Agent:** Cross-checks visual fire detections against ambient temperature and humidity readings (DHT11), correlates rainfall with water-level telemetry to suppress false alarms, and computes a **confidence score** for hazard confirmation.
 - **Tactical Planner Agent:** Evaluates hazard severity and retrieves live wind speed/direction from Open-Meteo to compute estimated fire spread and safe evacuation vectors.
+- **Multilingual Communicator Agent:** Translates technical sensor telemetry and hazard assessments into concise, actionable safety instructions across all 8 supported languages.
 - **SOS Triage Agent:** Prioritizes incoming GPS-tagged distress requests using Haversine distance calculations and urgency keywords before routing alerts for dispatch.
 
 ---
